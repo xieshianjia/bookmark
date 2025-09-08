@@ -1,0 +1,60 @@
+---
+import BookmarkCont from "../components/BookmarkCont.astro";
+import Sidebar from "../components/Sidebar.astro";
+import Layout from "../layouts/Layout.astro";
+
+import { getCollection } from "astro:content";
+
+export const getStaticPaths = async () => {
+    const folds = await getCollection("folds");
+    let list = folds.map((item) => item.data);
+
+    // 检查有无 favorites ，没有添加到第一位，有则移动到第一位
+    const favoritesIndex = list.findIndex((item) => item.name === "常用");
+    if (favoritesIndex === -1) {
+        // 没有 favorites，添加到第一位
+        list.unshift({ name: "常用" });
+    } else if (favoritesIndex > 0) {
+        // 有 favorites 但不在第一位，移动到第一位
+        const favoritesItem = list.splice(favoritesIndex, 1)[0];
+        list.unshift(favoritesItem);
+    }
+
+    let tab = list.map((item) => {
+        return {
+            params: { fold: item.name }, // 这里定义了每个页面的 slug
+            props: { folds: list, active: item.name },
+        };
+    });
+
+    return [...tab];
+};
+
+// 获取页面 props
+interface Props {
+    folds: [];
+    active: string;
+}
+
+const { folds, active } = Astro.props;
+---
+
+<Layout>
+    <div class="app-container">
+        <Sidebar folds={folds} active={active} />
+        <BookmarkCont />
+    </div>
+</Layout>
+
+<style>
+    .app-container {
+        display: flex;
+        height: 100vh;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .app-container.sidebar-hidden {
+        margin-left: -280px;
+    }
+</style>

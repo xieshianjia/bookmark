@@ -1,0 +1,119 @@
+---
+import FaviconImage from "./FaviconImage.astro";
+
+export interface Props {
+  title: string;
+  url: string;
+  description?: string;
+  favicon?: string;
+}
+
+const { title, url, description, favicon } = Astro.props;
+---
+
+<a href={url} target="_blank" rel="noopener noreferrer" class="bookmark-card">
+  <div class="card-header">
+    <div class="favicon">
+      {
+        favicon ? (
+          <img src={favicon} alt="" width="16" height="16" />
+        ) : (
+          <FaviconImage url={url} size={16} />
+        )
+      }
+    </div>
+    <h3 class="title">{title}</h3>
+  </div>
+
+  <p class="url">{url}</p>
+
+  {
+    description && (
+      <p class="description" title={description}>
+        {description}
+      </p>
+    )
+  }
+</a>
+
+<style scoped>
+  .bookmark-card {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 16px;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    text-decoration: none;
+  }
+
+  .bookmark-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .favicon {
+    margin-right: 12px;
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .favicon img {
+    border-radius: 2px;
+  }
+
+  .title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+    line-height: 1.4;
+  }
+
+  .url {
+    margin: 0 0 8px 0;
+    font-size: 12px;
+    color: #666;
+    word-break: break-all;
+  }
+
+  .description {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    color: #555;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .card-actions {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .visit-btn {
+    background: #1976d2;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+  }
+
+  .visit-btn:hover {
+    background: #1565c0;
+  }
+</style>

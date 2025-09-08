@@ -1,0 +1,93 @@
+---
+import BookmarkFolder from './BookmarkFolder.astro';
+
+const { folds, active } = Astro.props;
+
+interface folds {
+  name: string
+}
+---
+
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="logo">
+      <span class="logo-icon"></span>
+      <h2>常用书签</h2>
+    </div>
+  </div>
+  
+  <div class="folder-list">
+    {folds.map((folder: folds) => (
+      <BookmarkFolder 
+        name={folder.name} 
+        isActive={folder.name === active}
+      />
+    ))}
+  </div>
+</aside>
+
+<style>
+  .sidebar {
+    width: 280px;
+    height: 100vh;
+    background: #f8f9fa;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 1px 0 8px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 10;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  .sidebar.hidden {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+
+  .sidebar-header {
+    padding: 24px 20px 20px;
+    background: #f8f9fa;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .logo-icon {
+    font-size: 20px;
+  }
+
+  .sidebar-header h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: #333;
+  }
+
+  .folder-list {
+    flex: 1;
+    padding: 12px 0;
+    overflow-y: auto;
+    background: #f8f9fa;
+  }
+
+  .folder-list::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .folder-list::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .folder-list::-webkit-scrollbar-thumb {
+    background: #d0d0d0;
+    border-radius: 3px;
+  }
+
+  .folder-list::-webkit-scrollbar-thumb:hover {
+    background: #b0b0b0;
+  }
+</style>

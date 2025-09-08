@@ -1,0 +1,22 @@
+[
+    {
+        "id": "1233",
+        "fold": "AI",
+        "url": "https://aistudio.google.com/",
+        "slug": "ai studio",
+        "tag": [
+            "AI",
+            "大模型"
+        ]
+    },
+    {
+        "id": "123",
+        "fold": "杂七杂八",
+        "url": "https://aistudio.google.com/",
+        "slug": "ai studio2",
+        "tag": [
+            "AI",
+            "大模型"
+        ]
+    }
+]

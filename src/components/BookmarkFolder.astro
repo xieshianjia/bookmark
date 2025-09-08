@@ -1,0 +1,80 @@
+---
+export interface Props {
+  name: string;
+  isActive?: boolean;
+  onClick?: () => void;
+}
+
+const { name, isActive = false } = Astro.props;
+---
+
+<a href={"/" + name} class={`folder-link ${isActive ? "active" : ""}`}>
+  <div class="folder">
+    <div class="folder-icon">📁</div>
+    <span class="folder-name">{name}</span>
+  </div>
+</a>
+
+<style>
+  .folder-link {
+    display: block;
+    margin: 8px 10px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    position: relative;
+    text-decoration: none;
+  }
+
+  .folder {
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    cursor: pointer;
+  }
+
+  .folder-link:hover .folder {
+    background-color: #e8f4f8;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  }
+
+  .folder-link.active .folder {
+    background-color: #e8f4f8;
+    color: #00a67d;
+    box-shadow: 0 2px 6px rgba(0, 166, 125, 0.15);
+    font-weight: 500;
+  }
+
+  .folder-link.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 20px;
+    background: #00a67d;
+    border-radius: 0 2px 2px 0;
+  }
+
+  .folder-icon {
+    margin-right: 10px;
+    font-size: 14px;
+    color: #666;
+  }
+
+  .folder-link.active .folder-icon {
+    color: #00a67d;
+  }
+
+  .folder-name {
+    font-size: 14px;
+    font-weight: 400;
+    color: #333;
+    line-height: 1.4;
+  }
+
+  .folder-link.active .folder-name {
+    font-weight: 500;
+    color: #00a67d;
+  }
+</style>

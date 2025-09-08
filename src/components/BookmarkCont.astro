@@ -1,0 +1,197 @@
+---
+import BookmarkCard from "./BookmarkCard.astro";
+
+// 模拟书签数据
+const bookmarks = [
+  {
+    title: "GitHub",
+    url: "https://github.com",
+    description: "全球最大的代码托管平台，开发者的必备工具",
+  },
+  {
+    title: "Stack Overflow",
+    url: "https://stackoverflow.com",
+    description: "程序员问答社区，解决编程问题的好地方",
+  },
+  {
+    title: "MDN Web Docs",
+    url: "https://developer.mozilla.org",
+    description: "Web开发技术文档，前端开发者的权威参考",
+  },
+  {
+    title: "Vue.js",
+    url: "https://vuejs.org",
+    description: "渐进式JavaScript框架，易学易用",
+  },
+  {
+    title: "Astro",
+    url: "https://astro.build",
+    description: "现代静态站点生成器，性能优异",
+  },
+  {
+    title: "TypeScript",
+    url: "https://www.typescriptlang.org",
+    description: "JavaScript的超集，提供静态类型检查",
+  },
+];
+---
+
+<main class="bookmark-list">
+  <div class="list-header">
+    <div class="header-left">
+      <button class="sidebar-toggle-btn" id="sidebarToggle">
+        <span class="hamburger"></span>
+        <span class="hamburger"></span>
+        <span class="hamburger"></span>
+      </button>
+      <h1>常用网站</h1>
+    </div>
+    <div class="header-actions">
+      <button class="add-bookmark-btn">+ 添加书签</button>
+      <button class="search-btn">🔍</button>
+    </div>
+  </div>
+
+  <div class="bookmarks-container">
+    {
+      bookmarks.map((bookmark) => (
+        <BookmarkCard
+          title={bookmark.title}
+          url={bookmark.url}
+          description={bookmark.description}
+        />
+      ))
+    }
+  </div>
+</main>
+
+<style>
+  .bookmark-list {
+    flex: 1;
+    height: 100vh;
+    overflow-y: auto;
+    background: #f8f9fa;
+  }
+
+  .list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    /* background: white; */
+    border-bottom: 1px solid #e0e0e0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .sidebar-toggle-btn {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+  }
+
+  .sidebar-toggle-btn:hover {
+    background: #f5f5f5;
+  }
+
+  .hamburger {
+    width: 18px;
+    height: 2px;
+    background: #666;
+    margin: 2px 0;
+    transition: all 0.3s ease;
+    border-radius: 1px;
+  }
+
+  .list-header h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+    color: #333;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 12px;
+  }
+
+  .add-bookmark-btn {
+    background: #1976d2;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  .add-bookmark-btn:hover {
+    background: #1565c0;
+  }
+
+  .search-btn {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .search-btn:hover {
+    background: #e8e8e8;
+  }
+
+  .bookmarks-container {
+    padding: 24px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  /* 大屏幕显示4个 */
+  @media (min-width: 1024px) {
+    .bookmarks-container {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  /* 小屏幕显示3个 */
+  @media (max-width: 768px) {
+    .bookmarks-container {
+      grid-template-columns: repeat(3, 1fr);
+      padding: 16px;
+      gap: 16px;
+    }
+  }
+
+  /* 超小屏幕显示2个 */
+  @media (max-width: 480px) {
+    .bookmarks-container {
+      grid-template-columns: repeat(2, 1fr);
+      padding: 12px;
+      gap: 12px;
+    }
+  }
+</style>
+
+<script></script>

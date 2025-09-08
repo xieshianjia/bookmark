@@ -1,0 +1,70 @@
+---
+import { getFaviconUrl, getFallbackFaviconUrl } from '../utils/favicon';
+
+export interface Props {
+  url: string;
+  size?: number;
+  className?: string;
+}
+
+const { url, size = 16, className = '' } = Astro.props;
+
+const primaryFavicon = getFaviconUrl(url);
+const fallbackFavicon = getFallbackFaviconUrl(url);
+---
+
+<div class={`favicon-container ${className}`}>
+  <img 
+    src={primaryFavicon} 
+    alt="" 
+    width={size} 
+    height={size}
+    class="favicon-img primary"
+    onerror={`
+      this.style.display='none'; 
+      const fallback = this.nextElementSibling;
+      if (fallback && fallback.classList.contains('fallback')) {
+        fallback.style.display='block';
+      } else {
+        const defaultIcon = this.parentElement.querySelector('.default-favicon');
+        if (defaultIcon) defaultIcon.style.display='flex';
+      }
+    `}
+  />
+  <img 
+    src={fallbackFavicon} 
+    alt="" 
+    width={size} 
+    height={size}
+    class="favicon-img fallback"
+    style="display: none;"
+    onerror={`
+      this.style.display='none';
+      const defaultIcon = this.parentElement.querySelector('.default-favicon');
+      if (defaultIcon) defaultIcon.style.display='flex';
+    `}
+  />
+  <div class="default-favicon" style="display: none;">🔗</div>
+</div>
+
+<style>
+  .favicon-container {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .favicon-img {
+    border-radius: 2px;
+    object-fit: contain;
+  }
+
+  .default-favicon {
+    font-size: 12px;
+    color: #666;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+</style>
